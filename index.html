@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churrascaria do Mutirão — Buffet à vontade na Zona Norte de Manaus</title>
+<meta name="description" content="Buffet à vontade no almoço, comida caseira e churrasco na brasa. Zona Norte de Manaus. Refeição no local e para viagem.">
+
+<!-- ==================================================================
+     PROPOSTA DE SITE — CHURRASCARIA DO MUTIRÃO   (versão 2)
+     Arquivo único. Abre com duplo clique, sem servidor.
+
+     >>> FOTO DA CAPA (a grande, atrás do logo):
+         procure por  --foto-capa  logo abaixo, na primeira linha do CSS.
+         Troque  none  por  url("link-ou-arquivo.jpg")
+         Se o link quebrar, o fundo de brasa em CSS reaparece sozinho.
+
+     >>> FOTOS DO BALCÃO: procure por  const FOTOS  no final do arquivo.
+
+     >>> PENDÊNCIAS: tudo com etiqueta amarela "a definir" depende do
+         cliente. Botão no canto inferior esquerdo destaca todas.
+     ================================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= TOKENS ================= */
+:root{
+  /* >>>>> COLE AQUI A FOTO DA CAPA <<<<< */
+  --foto-capa: none;
+
+  --azulejo:#E9EBE4;
+  --azulejo-linha:#D5D9CD;
+  --esmalte:#0E5C3A;
+  --esmalte-fundo:#0A3D27;
+  --esmalte-claro:#177A4E;
+  --gema:#E8A628;
+  --brasa:#C0341F;
+  --inox:#B4BAB2;
+  --inox-claro:#DCE0D8;
+  --inox-escuro:#8B918A;
+  --carvao:#1C1B18;
+  --carvao-suave:#4A4842;
+  --fita:#F4D264;
+
+  --display:'Anton', Impact, 'Arial Narrow', sans-serif;
+  --corpo:'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --comanda:'Space Mono', 'Courier New', monospace;
+
+  --max:1180px;
+  --gut:clamp(20px,5vw,56px);
+  --topo:76px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--topo)}
+body{background:var(--azulejo);color:var(--carvao);font-family:var(--corpo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gema);outline-offset:3px}
+
+.faixa{padding:clamp(56px,8vw,104px) var(--gut)}
+.interno{max-width:var(--max);margin:0 auto}
+.olho{font-family:var(--comanda);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.titulo{font-family:var(--display);text-transform:uppercase;line-height:.88;letter-spacing:-.005em;font-weight:400}
+h2.titulo{font-size:clamp(34px,6vw,62px)}
+h3{font-family:var(--corpo);font-weight:800;font-size:20px;line-height:1.25}
+p{max-width:62ch}
+
+.pendencia{display:inline-block;font-family:var(--comanda);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:var(--fita);color:#5A4408;padding:2px 8px;transform:rotate(-1.2deg);box-shadow:0 1px 0 rgba(0,0,0,.14);transition:box-shadow .2s ease,transform .2s ease}
+body.destacar .pendencia{box-shadow:0 0 0 4px rgba(244,210,100,.5),0 1px 0 rgba(0,0,0,.14);transform:rotate(-1.2deg) scale(1.05)}
+
+/* ================= BOTÕES ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--corpo);font-weight:800;font-size:16px;padding:15px 26px;border:2px solid var(--carvao);text-decoration:none;cursor:pointer;background:none;transition:transform .16s ease,box-shadow .16s ease;box-shadow:5px 5px 0 var(--carvao)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--carvao)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--carvao)}
+.btn--gema{background:var(--gema);color:var(--carvao)}
+.btn--claro{background:var(--azulejo);color:var(--carvao)}
+.btn--escuro{background:var(--carvao);color:var(--azulejo);border-color:var(--carvao)}
+.btn--vazado{background:transparent;color:var(--azulejo);border-color:var(--azulejo);box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+.btn--vazado:hover{box-shadow:7px 7px 0 rgba(0,0,0,.4)}
+
+/* ================= MENU DO TOPO ================= */
+.menu{
+  position:fixed;top:0;left:0;right:0;z-index:70;height:var(--topo);
+  display:flex;align-items:center;padding:0 var(--gut);
+  background:transparent;transition:background .3s ease,box-shadow .3s ease,border-color .3s ease;
+  border-bottom:1px solid transparent;
+}
+.menu.solido{background:rgba(10,61,39,.97);border-bottom-color:rgba(233,235,228,.16);box-shadow:0 8px 26px -14px rgba(0,0,0,.7)}
+.menu__grade{max-width:calc(var(--max) + 80px);margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.menu__lado{display:none;gap:clamp(14px,2.4vw,34px);align-items:center}
+.menu__lado a{
+  font-family:var(--corpo);font-weight:800;font-size:15px;color:var(--azulejo);
+  text-decoration:none;padding:6px 0;position:relative;white-space:nowrap;
+}
+.menu__lado a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--gema);transition:right .25s ease}
+.menu__lado a:hover::after{right:0}
+.menu__marca{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.menu__marca svg{width:30px;height:30px}
+.menu__marca span{font-family:var(--display);text-transform:uppercase;font-size:15px;color:var(--azulejo);line-height:1;letter-spacing:.02em}
+.menu__botao{
+  display:flex;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;
+}
+.menu__botao i{display:block;width:24px;height:2px;background:var(--azulejo);transition:transform .25s ease,opacity .2s ease}
+.menu.aberto .menu__botao i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu.aberto .menu__botao i:nth-child(2){opacity:0}
+.menu.aberto .menu__botao i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.gaveta{
+  position:fixed;top:var(--topo);left:0;right:0;z-index:69;
+  background:rgba(10,61,39,.99);
+  display:flex;flex-direction:column;
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+}
+.gaveta.aberta{max-height:80vh;border-bottom:1px solid rgba(233,235,228,.18)}
+.gaveta a{
+  color:var(--azulejo);text-decoration:none;font-family:var(--corpo);font-weight:800;font-size:17px;
+  padding:16px var(--gut);border-bottom:1px solid rgba(233,235,228,.1);
+}
+.gaveta a:last-child{border-bottom:none;color:var(--gema)}
+
+/* ================= CAPA (hero) ================= */
+.capa{
+  position:relative;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:calc(var(--topo) + 40px) var(--gut) 60px;
+  overflow:hidden;color:var(--azulejo);
+}
+/* camada 1: foto (se houver) + brasa em CSS por baixo */
+.capa__fundo{
+  position:absolute;inset:0;
+  background-image:
+    var(--foto-capa),
+    radial-gradient(58% 52% at 28% 32%, rgba(192,52,31,.55), transparent 62%),
+    radial-gradient(48% 46% at 76% 62%, rgba(232,166,40,.32), transparent 64%),
+    radial-gradient(90% 55% at 50% 112%, rgba(232,166,40,.5), transparent 62%),
+    linear-gradient(158deg,#2C1811 0%,#140C08 58%,#070403 100%);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  transform:scale(1.04);
+  animation:respira 22s ease-in-out infinite alternate;
+}
+@keyframes respira{from{transform:scale(1.04)}to{transform:scale(1.11)}}
+/* camada 2: escurecimento para o texto ficar legível */
+.capa__veu{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(5,9,6,.80) 0%, rgba(5,9,6,.42) 38%, rgba(5,9,6,.55) 68%, rgba(5,9,6,.92) 100%),
+    radial-gradient(70% 60% at 50% 48%, transparent 30%, rgba(5,9,6,.55) 100%);
+}
+.capa__miolo{position:relative;z-index:3;max-width:820px;width:100%}
+
+.marca{margin:0 auto;width:clamp(112px,17vw,172px)}
+.marca svg{width:100%;height:auto}
+.capa h1{
+  font-family:var(--display);text-transform:uppercase;
+  font-size:clamp(38px,8.4vw,88px);line-height:.9;letter-spacing:-.01em;
+  margin-top:22px;text-shadow:0 4px 26px rgba(0,0,0,.6);
+}
+.capa h1 em{font-style:normal;color:var(--gema)}
+.capa__sub{
+  font-family:var(--comanda);font-size:clamp(12px,2.1vw,15px);
+  letter-spacing:.2em;text-transform:uppercase;color:#E4E7DE;
+  margin:18px auto 0;max-width:34ch;line-height:1.9;
+}
+.capa__acoes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
+.capa__acoes .btn{min-width:210px}
+
+/* barra de status no rodapé da capa */
+.status{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  border-top:1px solid rgba(233,235,228,.2);
+  background:rgba(5,9,6,.5);
+  backdrop-filter:blur(4px);
+  display:grid;grid-template-columns:repeat(2,1fr);
+  max-width:100%;
+}
+.status div{padding:12px 10px;border-right:1px solid rgba(233,235,228,.14);border-bottom:1px solid rgba(233,235,228,.14);text-align:center}
+.status div:nth-child(2n){border-right:none}
+.status div:nth-last-child(-n+2){border-bottom:none}
+.status dt{font-family:var(--comanda);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#96B7A4;margin-bottom:4px}
+.status dd{font-family:var(--comanda);font-size:14px;font-weight:700;color:var(--azulejo)}
+.ponto{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brasa);margin-right:6px;vertical-align:middle;animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{opacity:1}50%{opacity:.28}}
+
+/* ================= QUEM SOMOS ================= */
+.quem{background:var(--azulejo);position:relative}
+.quem::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--azulejo-linha) 1px,transparent 1px),linear-gradient(90deg,var(--azulejo-linha) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.5;
+}
+.quem .interno{position:relative;z-index:2}
+.quem .olho{color:var(--esmalte);display:block;margin-bottom:14px}
+.quem__texto{margin-top:22px;font-size:18.5px;color:var(--carvao-suave)}
+.quem__texto + .quem__texto{margin-top:14px}
+
+/* ================= BALCÃO (assinatura) ================= */
+.balcao-secao{background:var(--esmalte-fundo);padding:clamp(50px,7vw,80px) var(--gut) 0;overflow:hidden}
+.balcao{max-width:calc(var(--max) + 60px);margin:0 auto}
+.balcao__cabeca{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.balcao__cabeca .olho{color:var(--gema)}
+.balcao__cabeca small{font-family:var(--comanda);font-size:11px;color:#8FB3A0;letter-spacing:.06em}
+.lampada{height:16px;border-radius:10px;background:linear-gradient(180deg,#3A3630,#221F1B);box-shadow:0 12px 30px -6px rgba(232,166,40,.5),inset 0 -2px 0 rgba(232,166,40,.55);position:relative}
+.lampada::after{content:'';position:absolute;left:6%;right:6%;top:100%;height:70px;background:linear-gradient(180deg,rgba(232,166,40,.28),transparent 78%);pointer-events:none}
+.cubas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:linear-gradient(180deg,var(--inox-claro),var(--inox));padding:10px 10px 0;border:1px solid var(--inox-escuro);border-bottom:none;margin-top:26px}
+.cuba{position:relative;background:#20241F;border:1px solid var(--inox-escuro);border-bottom:none;aspect-ratio:4/5;overflow:hidden}
+.cuba__img{width:100%;height:100%;object-fit:cover}
+.cuba__vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px;background:repeating-linear-gradient(45deg,#262A24 0 9px,#2E332C 9px 18px);color:#9AA396}
+.cuba__vazio svg{width:26px;height:26px;opacity:.65}
+.cuba__vazio span{font-family:var(--comanda);font-size:10px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase}
+.cuba__etiqueta{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(10,16,10,0),rgba(10,16,10,.92));color:var(--azulejo);font-family:var(--comanda);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:26px 8px 9px;text-align:center}
+.vapor{position:absolute;left:0;right:0;top:-4px;height:60px;pointer-events:none;z-index:2}
+.vapor i{position:absolute;bottom:0;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);filter:blur(4px);animation:sobeVapor 4.5s ease-in infinite}
+.vapor i:nth-child(1){left:24%;animation-delay:0s}
+.vapor i:nth-child(2){left:50%;animation-delay:1.5s}
+.vapor i:nth-child(3){left:72%;animation-delay:2.9s}
+@keyframes sobeVapor{0%{transform:translateY(6px) scale(.5);opacity:0}25%{opacity:.75}100%{transform:translateY(-52px) scale(2.3);opacity:0}}
+.trilho{height:26px;background:linear-gradient(180deg,var(--inox),#767C74 55%,#5C625B);border:1px solid var(--inox-escuro);box-shadow:0 16px 34px -14px rgba(0,0,0,.5)}
+
+/* ================= CARDÁPIO / COMO FUNCIONA ================= */
+.serve{background:var(--azulejo);padding-top:clamp(60px,8vw,96px)}
+.serve__cabeca{max-width:56ch;margin-bottom:clamp(34px,5vw,52px)}
+.serve__cabeca .olho{color:var(--esmalte);margin-bottom:14px;display:block}
+.serve__cabeca p{margin-top:18px;color:var(--carvao-suave);font-size:18px}
+.pratos{display:grid;grid-template-columns:1fr;gap:20px}
+.prato{background:#fff;border:2px solid var(--carvao);box-shadow:8px 8px 0 var(--esmalte);padding:clamp(24px,3.4vw,36px);display:flex;flex-direction:column;gap:16px}
+.prato--b{box-shadow:8px 8px 0 var(--inox-escuro)}
+.prato__topo{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.prato__nome{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.6vw,40px);line-height:.9}
+.prato__preco{font-family:var(--comanda);font-weight:700;font-size:15px;text-align:right}
+.prato p{color:var(--carvao-suave)}
+.prato__lista{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.prato__lista li{font-family:var(--comanda);font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.prato__lista li::before{content:'+';color:var(--esmalte);font-weight:700;flex:none}
+.selo{font-family:var(--comanda);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--esmalte);color:var(--azulejo);padding:4px 9px;align-self:flex-start}
+.nota-preco{margin-top:26px;font-family:var(--comanda);font-size:12.5px;color:var(--carvao-suave);border-left:3px solid var(--gema);padding-left:14px;line-height:1.75}
+
+/* ================= NOSSO ESPAÇO ================= */
+.espaco{background:var(--esmalte);color:var(--azulejo)}
+.espaco .olho{color:var(--gema);display:block;margin-bottom:14px}
+.espaco h2{margin-bottom:14px}
+.espaco .intro{color:#C6D3C5;margin-bottom:clamp(30px,4vw,44px)}
+.duas{display:grid;grid-template-columns:1fr;gap:clamp(26px,4vw,44px);align-items:center}
+.comanda{background:#FBFAF4;color:var(--carvao);max-width:520px;padding:30px 26px 34px;box-shadow:0 22px 46px -20px rgba(0,0,0,.55);position:relative;--dente:12px}
+.comanda::after{content:'';position:absolute;left:0;right:0;top:100%;height:var(--dente);background:radial-gradient(circle at 50% 0,transparent 0 var(--dente),#FBFAF4 var(--dente));background-size:24px var(--dente)}
+.comanda__cab{text-align:center;border-bottom:2px dashed var(--inox-escuro);padding-bottom:14px;margin-bottom:16px}
+.comanda__cab strong{font-family:var(--display);text-transform:uppercase;font-size:22px;letter-spacing:.02em}
+.comanda__cab small{display:block;font-family:var(--comanda);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--carvao-suave);margin-top:6px}
+.comanda ul{list-style:none;font-family:var(--comanda);font-size:13.5px}
+.comanda li{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--inox)}
+.comanda li:last-child{border-bottom:none}
+.comanda li b{color:var(--esmalte);flex:none;font-size:15px;line-height:1}
+.comanda__rodape{margin-top:18px;padding-top:14px;border-top:2px dashed var(--inox-escuro);font-family:var(--comanda);font-size:12px;color:var(--carvao-suave);line-height:1.7}
+.honesto{font-family:var(--corpo);font-size:17px;line-height:1.65;border-left:3px solid var(--gema);padding-left:18px;color:#C6D3C5;max-width:44ch}
+.honesto b{color:var(--gema);font-weight:800}
+
+/* ================= AVALIAÇÕES ================= */
+.aval .olho{color:var(--esmalte);display:block;margin-bottom:14px}
+.nota{display:flex;align-items:center;gap:clamp(18px,3vw,34px);flex-wrap:wrap;margin:34px 0 clamp(34px,5vw,50px)}
+.nota__num{font-family:var(--display);font-size:clamp(76px,13vw,150px);line-height:.78;color:var(--esmalte)}
+.nota__lado{display:flex;flex-direction:column;gap:7px}
+.estrelas{display:flex;gap:4px}
+.estrelas svg{width:22px;height:22px;fill:var(--gema)}
+.nota__lado span{font-family:var(--comanda);font-size:12.5px;color:var(--carvao-suave);letter-spacing:.05em}
+.depoimentos{display:grid;grid-template-columns:1fr;gap:18px}
+.dep{background:#fff;border:1px solid var(--inox);padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.dep__aspas{font-family:var(--display);font-size:46px;line-height:.6;color:var(--gema)}
+.dep p{font-size:16.5px;line-height:1.6}
+.dep__quem{margin-top:auto;padding-top:14px;border-top:1px dotted var(--inox);font-family:var(--comanda);font-size:11.5px;letter-spacing:.05em;color:var(--carvao-suave)}
+.dep__quem strong{display:block;color:var(--carvao);font-size:12.5px;margin-bottom:3px;letter-spacing:.02em}
+
+/* ================= CONTATO ================= */
+.local{background:var(--carvao);color:var(--azulejo)}
+.local .olho{color:var(--gema);display:block;margin-bottom:14px}
+.local h2{margin-bottom:clamp(28px,4vw,42px)}
+.dados{display:flex;flex-direction:column;gap:26px}
+.dado__rot{font-family:var(--comanda);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gema);margin-bottom:8px}
+.dado p,.dado a{font-family:var(--comanda);font-size:14.5px;line-height:1.75;color:#DDE1D8;text-decoration:none}
+.dado a:hover{color:var(--gema)}
+.horarios{width:100%;border-collapse:collapse;font-family:var(--comanda);font-size:13.5px}
+.horarios td{padding:8px 0;border-bottom:1px dotted rgba(233,235,228,.22);color:#DDE1D8}
+.horarios td:last-child{text-align:right}
+.pagamentos{display:flex;flex-wrap:wrap;gap:8px}
+.pagamentos li{list-style:none;font-family:var(--comanda);font-size:11.5px;letter-spacing:.06em;border:1px solid rgba(233,235,228,.34);padding:6px 11px;color:#DDE1D8}
+.mapa{border:1px solid rgba(233,235,228,.28);min-height:340px;background:#111}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:grayscale(.35) contrast(1.05)}
+
+/* ================= RODAPÉ ================= */
+.rodape{background:var(--esmalte-fundo);color:var(--azulejo);padding:clamp(46px,6vw,70px) var(--gut) 34px}
+.rodape__grade{max-width:var(--max);margin:0 auto;display:grid;gap:28px;grid-template-columns:1fr}
+.rodape__nome{font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,5vw,52px);line-height:.9}
+.rodape__nome em{font-style:normal;color:var(--gema)}
+.rodape p{font-family:var(--comanda);font-size:13px;color:#A9BCA9;line-height:1.8}
+.rodape__fim{max-width:var(--max);margin:34px auto 0;padding-top:20px;border-top:1px solid rgba(233,235,228,.2);font-family:var(--comanda);font-size:11px;color:#7E947E;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;letter-spacing:.05em}
+
+/* ================= FLUTUANTES ================= */
+.zap{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;text-decoration:none;box-shadow:0 8px 22px -6px rgba(0,0,0,.55);transition:transform .16s ease}
+.zap:hover{transform:translateY(-3px) scale(1.05)}
+.zap svg{width:30px;height:30px;fill:#fff}
+.modo{position:fixed;left:18px;bottom:18px;z-index:60;font-family:var(--comanda);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--fita);color:#5A4408;border:2px solid var(--carvao);padding:11px 15px;cursor:pointer;box-shadow:4px 4px 0 var(--carvao)}
+.modo:hover{transform:translateY(-2px)}
+
+.revela{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}
+.revela.visivel{opacity:1;transform:none}
+
+/* ================= RESPONSIVO ================= */
+@media (min-width:920px){
+  .menu__lado{display:flex}
+  .menu__botao{display:none}
+  .status{grid-template-columns:repeat(4,1fr)}
+  .status div{border-bottom:none}
+  .status div:nth-child(2n){border-right:1px solid rgba(233,235,228,.14)}
+  .status div:last-child{border-right:none}
+}
+@media (min-width:760px){
+  .pratos{grid-template-columns:1fr 1fr;gap:26px}
+  .depoimentos{grid-template-columns:repeat(3,1fr)}
+  .duas{grid-template-columns:1fr 1.05fr}
+  .rodape__grade{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media (max-width:600px){
+  .cubas{grid-template-columns:repeat(3,1fr)}
+  .cuba:nth-child(n+4){display:none}
+  .capa__acoes .btn{width:100%;min-width:0}
+  .modo{padding:10px 12px;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revela{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== MENU ==================== -->
+<nav class="menu" id="menu">
+  <div class="menu__grade">
+    <div class="menu__lado">
+      <a href="#quem-somos">Quem Somos</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#espaco">Nosso Espaço</a>
+    </div>
+
+    <a class="menu__marca" href="#topo" aria-label="Churrascaria do Mutirão — início">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#E8A628" stroke-width="3"/>
+        <circle cx="50" cy="50" r="39" fill="none" stroke="#E8A628" stroke-width="1" opacity=".6"/>
+        <line x1="50" y1="15" x2="50" y2="80" stroke="#E9EBE4" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M50 80 L46 86 L50 92 L54 86 Z" fill="#E9EBE4"/>
+        <rect x="32" y="22" width="36" height="14" rx="6" fill="#E8A628"/>
+        <rect x="32" y="43" width="36" height="14" rx="6" fill="#E8A628"/>
+        <rect x="32" y="64" width="36" height="12" rx="6" fill="#E8A628"/>
+      </svg>
+      <span>Mutirão</span>
+    </a>
+
+    <div class="menu__lado">
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+      <a href="https://wa.me/5592991955662?text=Ol%C3%A1%21%20Queria%20fazer%20um%20pedido%20para%20viagem." target="_blank" rel="noopener" style="color:var(--gema)">Para Viagem</a>
+    </div>
+
+    <button class="menu__botao" id="menu-botao" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</nav>
+
+<div class="gaveta" id="gaveta">
+  <a href="#quem-somos">Quem Somos</a>
+  <a href="#cardapio">Cardápio</a>
+  <a href="#espaco">Nosso Espaço</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#contato">Contato</a>
+  <a href="https://wa.me/5592991955662" target="_blank" rel="noopener">Para Viagem</a>
+</div>
+
+<!-- ==================== CAPA ==================== -->
+<header class="capa" id="topo">
+  <div class="capa__fundo"></div>
+  <div class="capa__veu"></div>
+
+  <div class="capa__miolo">
+    <div class="marca">
+      <svg viewBox="0 0 100 118" aria-label="Logotipo Churrascaria do Mutirão">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#E9EBE4" stroke-width="2.6"/>
+        <circle cx="50" cy="50" r="39" fill="none" stroke="#E9EBE4" stroke-width="1" opacity=".55"/>
+        <line x1="50" y1="14" x2="50" y2="80" stroke="#E9EBE4" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M50 80 L46 87 L50 94 L54 87 Z" fill="#E9EBE4"/>
+        <rect x="31" y="21" width="38" height="15" rx="6.5" fill="#E9EBE4"/>
+        <rect x="31" y="43" width="38" height="15" rx="6.5" fill="#E9EBE4"/>
+        <rect x="31" y="65" width="38" height="12" rx="6" fill="#E9EBE4"/>
+        <text x="50" y="113" text-anchor="middle" fill="#E9EBE4"
+              font-family="'Space Mono',monospace" font-size="10" letter-spacing="3">GRILL</text>
+      </svg>
+    </div>
+
+    <h1>Churrascaria<br><em>do Mutirão</em></h1>
+
+    <p class="capa__sub">
+      <span class="pendencia">anos</span> de tradição na Zona Norte de Manaus
+    </p>
+
+    <div class="capa__acoes">
+      <a class="btn btn--gema" href="#cardapio">Ver o buffet</a>
+      <a class="btn btn--vazado" href="#contato">Como chegar</a>
+      <a class="btn btn--escuro" href="https://wa.me/5592991955662?text=Ol%C3%A1%21%20Queria%20fazer%20um%20pedido%20para%20viagem." target="_blank" rel="noopener">Peça para viagem</a>
+    </div>
+  </div>
+
+  <dl class="status">
+    <div><dt>Hoje</dt><dd><span class="ponto"></span>Abre 10:00</dd></div>
+    <div><dt>Refeição</dt><dd>Almoço</dd></div>
+    <div><dt>Google</dt><dd>4,7 &#9733; / 183</dd></div>
+    <div><dt>Por pessoa</dt><dd>R$ 20–40</dd></div>
+  </dl>
+</header>
+
+<!-- ==================== QUEM SOMOS ==================== -->
+<section class="faixa quem" id="quem-somos">
+  <div class="interno">
+    <span class="olho">Quem somos</span>
+    <h2 class="titulo">Casa de bairro,<br>comida de casa</h2>
+    <p class="quem__texto revela">
+      A Churrascaria do Mutirão serve o almoço da Zona Norte há
+      <span class="pendencia">tempo a definir</span>. Buffet montado todo dia de manhã,
+      churrasco assado na brasa e o tempero que o pessoal do bairro já conhece de cor.
+    </p>
+    <p class="quem__texto revela">
+      Aqui não tem cardápio fixo: o que muda é o que está no balcão. O que não muda é o
+      prato cheio, o preço que fecha e o atendimento de quem conhece o cliente pelo nome.
+    </p>
+  </div>
+</section>
+
+<!-- ==================== BALCÃO ==================== -->
+<section class="balcao-secao">
+  <div class="balcao">
+    <div class="balcao__cabeca">
+      <p class="olho">No balcão hoje</p>
+      <small>o buffet gira todo dia</small>
+    </div>
+    <div class="lampada"></div>
+    <div class="cubas" id="cubas"></div>
+    <div class="trilho"></div>
+  </div>
+</section>
+
+<!-- ==================== CARDÁPIO ==================== -->
+<section class="faixa serve" id="cardapio">
+  <div class="interno">
+    <div class="serve__cabeca revela">
+      <span class="olho">Cardápio</span>
+      <h2 class="titulo">Duas formas<br>de almoçar aqui</h2>
+      <p>Você escolhe pelo tamanho da fome. Serve-se no balcão, senta, e o garçom cuida do resto.</p>
+    </div>
+
+    <div class="pratos">
+      <article class="prato revela">
+        <span class="selo">Mais pedido</span>
+        <div class="prato__topo">
+          <h3 class="prato__nome">À vontade</h3>
+          <p class="prato__preco">R$ <span class="pendencia">a definir</span><br>por pessoa</p>
+        </div>
+        <p>Buffet completo com churrasco na brasa, acompanhamentos e sobremesa. Volta ao balcão quantas vezes quiser.</p>
+        <ul class="prato__lista">
+          <li>Churrasco assado na hora</li>
+          <li>Acompanhamentos e saladas</li>
+          <li>Sobremesa incluída</li>
+          <li>Serviço de garçom na mesa</li>
+        </ul>
+      </article>
+
+      <article class="prato prato--b revela">
+        <span class="selo" style="background:var(--carvao)">Para quem come sozinho</span>
+        <div class="prato__topo">
+          <h3 class="prato__nome">Porção</h3>
+          <p class="prato__preco">R$ <span class="pendencia">a definir</span><br>por porção</p>
+        </div>
+        <p>Prato menor, mesmo tempero. Ideal para o almoço rápido no meio do expediente — e é a opção que a maioria leva para viagem.</p>
+        <ul class="prato__lista">
+          <li>Porção individual</li>
+          <li>Disponível para viagem</li>
+          <li>Embalagem para levar</li>
+          <li>Pronta em poucos minutos</li>
+        </ul>
+      </article>
+    </div>
+
+    <p class="nota-preco revela">
+      Quem avaliou no Google informa um gasto de <strong>R$ 20 a R$ 40 por pessoa</strong>.<br>
+      Os valores exatos entram aqui assim que forem confirmados. <span class="pendencia">tabela de preços</span>
+    </p>
+  </div>
+</section>
+
+<!-- ==================== NOSSO ESPAÇO ==================== -->
+<section class="faixa espaco" id="espaco">
+  <div class="interno">
+    <span class="olho">Nosso espaço</span>
+    <h2 class="titulo">Almoço sem<br>complicação</h2>
+    <p class="intro">Salão tranquilo, atendimento na mesa e o essencial resolvido.</p>
+
+    <div class="duas">
+      <div class="comanda revela">
+        <div class="comanda__cab">
+          <strong>Churrascaria do Mutirão</strong>
+          <small>Mesa &middot; Balcão &middot; Viagem</small>
+        </div>
+        <ul>
+          <li><b>&#10003;</b> Buffet à vontade no almoço</li>
+          <li><b>&#10003;</b> Porções menores para quem come a sós</li>
+          <li><b>&#10003;</b> Sobremesa no buffet</li>
+          <li><b>&#10003;</b> Garçons atendendo na mesa</li>
+          <li><b>&#10003;</b> Pedido para viagem</li>
+          <li><b>&#10003;</b> Espaço para grupos</li>
+          <li><b>&#10003;</b> Ambiente casual e tranquilo</li>
+          <li><b>&#10003;</b> Bom para ir com crianças</li>
+          <li><b>&#10003;</b> Banheiro para clientes</li>
+          <li><b>&#10003;</b> Estacionamento gratuito na rua</li>
+        </ul>
+        <p class="comanda__rodape">
+          Cartão de crédito &middot; Cartão de débito &middot; Pagamento por aproximação (NFC)<br>
+          PIX <span class="pendencia">confirmar</span>
+        </p>
+      </div>
+
+      <div class="revela">
+        <p class="honesto">
+          O salão é <b>simples e compacto</b>. Quem vem, vem pela comida —
+          e volta porque o prato serve, o preço fecha e o atendimento é de casa.
+        </p>
+        <div style="margin-top:30px">
+          <a class="btn btn--gema" href="https://wa.me/5592991955662?text=Ol%C3%A1%21%20Queria%20fazer%20um%20pedido%20para%20viagem." target="_blank" rel="noopener">Pedir para viagem</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AVALIAÇÕES ==================== -->
+<section class="faixa aval" id="avaliacoes">
+  <div class="interno">
+    <span class="olho">Quem já almoçou aqui</span>
+    <h2 class="titulo">183 avaliações<br>no Google</h2>
+
+    <div class="nota revela">
+      <div class="nota__num">4,7</div>
+      <div class="nota__lado">
+        <div class="estrelas" role="img" aria-label="4,7 de 5 estrelas">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+        </div>
+        <span>Média das avaliações públicas no Google Maps</span>
+      </div>
+    </div>
+
+    <div class="depoimentos">
+      <article class="dep revela">
+        <div class="dep__aspas">&ldquo;</div>
+        <p>Melhor comida caseira da zona norte! Preço muito bom e todas as opções que comi são maravilhosas. Churrasco então!</p>
+        <div class="dep__quem"><strong>Priscilla Morais</strong>3 meses atrás &middot; Google</div>
+      </article>
+      <article class="dep revela">
+        <div class="dep__aspas">&ldquo;</div>
+        <p>Ótimo lugar para comer comida boa e com preço muito bom também. Sempre levo a família e amigos e todos gostam muito.</p>
+        <div class="dep__quem"><strong>Luana Gomes</strong>Local Guide &middot; Google</div>
+      </article>
+      <article class="dep revela">
+        <div class="dep__aspas">&ldquo;</div>
+        <p>As 5 estrelas são pela qualidade da comida e atendimento. Uma refeição que chega a servir até 2 pessoas. Churrascaria de anos do Mutirão, nota 10.</p>
+        <div class="dep__quem"><strong>Rafael Croliv</strong>Local Guide &middot; Google</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTATO ==================== -->
+<section class="faixa local" id="contato">
+  <div class="interno">
+    <span class="olho">Contato e localização</span>
+    <h2 class="titulo">Rua Quarenta<br>e Quatro, 421</h2>
+
+    <div class="duas">
+      <div class="dados">
+        <div class="dado">
+          <p class="dado__rot">Endereço</p>
+          <p>R. Quarenta e Quatro (R. 21), 421<br>Manaus &ndash; AM &middot; CEP 69055-620<br>Plus Code X342+C8</p>
+        </div>
+        <div class="dado">
+          <p class="dado__rot">Horários</p>
+          <table class="horarios"><tbody>
+            <tr><td>Segunda a sexta</td><td>a partir de 10:00</td></tr>
+            <tr><td>Sábado</td><td><span class="pendencia">a definir</span></td></tr>
+            <tr><td>Domingo</td><td><span class="pendencia">a definir</span></td></tr>
+            <tr><td>Fechamento</td><td><span class="pendencia">a definir</span></td></tr>
+          </tbody></table>
+        </div>
+        <div class="dado">
+          <p class="dado__rot">Contato</p>
+          <p><a href="tel:+5592991955662">(92) 99195-5662</a><br>
+          <a href="https://wa.me/5592991955662" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+        </div>
+        <div class="dado">
+          <p class="dado__rot">Formas de pagamento</p>
+          <ul class="pagamentos">
+            <li>Crédito</li><li>Débito</li><li>Aproximação (NFC)</li><li>Dinheiro <span class="pendencia">confirmar</span></li>
+          </ul>
+        </div>
+        <div class="dado">
+          <p class="dado__rot">Estacionamento</p>
+          <p>Gratuito na rua, em frente ao estabelecimento.</p>
+        </div>
+        <div>
+          <a class="btn btn--gema" href="https://www.google.com/maps/search/?api=1&query=R.%20Quarenta%20e%20Quatro%2C%20421%2C%20Manaus%20-%20AM%2C%2069055-620" target="_blank" rel="noopener">Traçar rota no Maps</a>
+        </div>
+      </div>
+
+      <div class="mapa revela">
+        <iframe title="Mapa da Churrascaria do Mutirão" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=R.%20Quarenta%20e%20Quatro%2C%20421%2C%20Manaus%20-%20AM%2C%2069055-620&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RODAPÉ ==================== -->
+<footer class="rodape">
+  <div class="rodape__grade">
+    <div>
+      <p class="rodape__nome">Churrascaria<br><em>do Mutirão</em></p>
+      <p style="margin-top:16px">Buffet à vontade no almoço.<br>Zona Norte de Manaus.</p>
+    </div>
+    <div>
+      <p class="dado__rot">Endereço</p>
+      <p>R. Quarenta e Quatro, 421<br>Manaus &ndash; AM<br>69055-620</p>
+    </div>
+    <div>
+      <p class="dado__rot">Contato</p>
+      <p><a href="tel:+5592991955662" style="text-decoration:none">(92) 99195-5662</a><br>
+      Refeição no local &middot; Para viagem<br>
+      Redes sociais <span class="pendencia">a definir</span></p>
+    </div>
+  </div>
+  <div class="rodape__fim">
+    <span>&copy; <span id="ano"></span> Churrascaria do Mutirão</span>
+    <span>Proposta de site &middot; conteúdo em amarelo pendente de confirmação</span>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5592991955662?text=Ol%C3%A1%21%20Vi%20o%20site%20e%20queria%20saber%20do%20almo%C3%A7o%20de%20hoje." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<button class="modo" id="modo" type="button" aria-pressed="false">Ver pendências</button>
+
+<script>
+/* ==================================================================
+   >>> FOTOS DO BALCÃO
+   Cole a URL (link da internet) ou o nome do arquivo local em "src".
+   Deixe "" para manter o espaço reservado.
+   Se a imagem não carregar, o espaço reservado volta sozinho.
+   ================================================================== */
+const FOTOS = [
+  { rotulo: "Churrasco",       src: "" },
+  { rotulo: "Buffet",          src: "" },
+  { rotulo: "Acompanhamentos", src: "" },
+  { rotulo: "Salão",           src: "" },
+  { rotulo: "Sobremesa",       src: "" }
+];
+
+const iconeFoto = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-6 8"/></svg>';
+function vazio(r){ return '<div class="cuba__vazio">'+iconeFoto+'<span>foto<br>'+r+'</span></div>'; }
+window.__vazio = vazio;
+
+document.getElementById('cubas').innerHTML = FOTOS.map(function(f){
+  var miolo = f.src
+    ? '<img class="cuba__img" src="'+f.src+'" alt="'+f.rotulo+' — Churrascaria do Mutirão" loading="lazy" onerror="this.parentNode.insertAdjacentHTML(\'afterbegin\', window.__vazio(\''+f.rotulo+'\')); this.remove();">'
+    : vazio(f.rotulo);
+  return '<figure class="cuba"><div class="vapor"><i></i><i></i><i></i></div>'+miolo+
+         '<figcaption class="cuba__etiqueta">'+f.rotulo+'</figcaption></figure>';
+}).join('');
+
+/* menu: fundo sólido ao rolar */
+var menu = document.getElementById('menu');
+function aoRolar(){ menu.classList.toggle('solido', window.scrollY > 40); }
+aoRolar(); window.addEventListener('scroll', aoRolar, {passive:true});
+
+/* menu: gaveta no celular */
+var mb = document.getElementById('menu-botao'), gaveta = document.getElementById('gaveta');
+mb.addEventListener('click', function(){
+  var abriu = gaveta.classList.toggle('aberta');
+  menu.classList.toggle('aberto', abriu);
+  mb.setAttribute('aria-expanded', abriu ? 'true' : 'false');
+});
+gaveta.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){
+    gaveta.classList.remove('aberta'); menu.classList.remove('aberto');
+    mb.setAttribute('aria-expanded','false');
+  });
+});
+
+/* modo proposta */
+var botao = document.getElementById('modo');
+botao.addEventListener('click', function(){
+  var lig = document.body.classList.toggle('destacar');
+  botao.setAttribute('aria-pressed', lig ? 'true' : 'false');
+  botao.textContent = lig ? 'Ocultar pendências' : 'Ver pendências';
+});
+
+/* revelação no scroll */
+var obs = new IntersectionObserver(function(itens){
+  itens.forEach(function(i){ if(i.isIntersecting){ i.target.classList.add('visivel'); obs.unobserve(i.target); } });
+}, {threshold:.14, rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.revela').forEach(function(e){ obs.observe(e); });
+
+document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
